@@ -7,6 +7,14 @@
     <article class="card">
         <h1 class="page-heading">{{ $post->title }}</h1>
 
+        @if ($post->image_path)
+            <img
+                src="{{ Storage::disk('public')->url($post->image_path) }}"
+                alt="{{ $post->title }}"
+                class="post-image"
+            >
+        @endif
+
         <p class="post-meta">
             Written by: <strong>{{ $post->user->name }}</strong>
             &bull;

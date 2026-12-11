@@ -14,6 +14,14 @@
 
     @forelse ($category->posts as $post)
         <article class="card">
+            @if ($post->image_path)
+                <img
+                    src="{{ Storage::disk('public')->url($post->image_path) }}"
+                    alt="{{ $post->title }}"
+                    class="post-image"
+                >
+            @endif
+
             <h3 class="post-title">
                 <a href="{{ route('posts.show', $post) }}">
                     {{ $post->title }}

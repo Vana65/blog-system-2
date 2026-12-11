@@ -24,6 +24,18 @@
                         {{ $category->name }}
                     </a>
                 @endforeach
+
+                @guest
+                    <a href="{{ route('login') }}" class="nav-link">Log In</a>
+                    <a href="{{ route('register') }}" class="nav-link">Register</a>
+                @else
+                    <a href="{{ route('posts.create') }}" class="nav-link">Create Post</a>
+                    <span class="nav-label">{{ Auth::user()->name }}</span>
+                    <form action="{{ route('logout') }}" method="POST" class="logout-form">
+                        @csrf
+                        <button type="submit" class="nav-link logout-button">Log Out</button>
+                    </form>
+                @endguest
             </nav>
         </div>
     </header>

@@ -138,6 +138,15 @@ main.container {
     margin-bottom: 12px;
 }
 
+.post-image {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
 .post-excerpt {
     color: #334155;
     margin-bottom: 16px;
@@ -208,6 +217,65 @@ main.container {
     padding: 32px;
     text-align: center;
     color: #64748b;
+}
+
+/* Authentication forms */
+.auth-card {
+    max-width: 480px;
+    margin: 0 auto 32px;
+    padding: 28px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-form input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.auth-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-error {
+    color: #b91c1c;
+    font-size: 0.875rem;
+}
+
+.auth-switch {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.logout-form {
+    display: inline;
+}
+
+.logout-button {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
 }
 
 /* Laravel Pagination Styling */

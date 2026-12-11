@@ -7,6 +7,10 @@
 
     <h2 class="page-heading">Latest Posts</h2>
 
+    @auth
+        <a href="{{ route('posts.create') }}" class="btn">Create Post</a>
+    @endauth
+
     {{-- Search Form --}}
     <form action="{{ route('home') }}" method="GET" class="search-form">
 
@@ -28,6 +32,14 @@
     @forelse ($posts as $post)
 
         <article class="card">
+
+            @if ($post->image_path)
+                <img
+                    src="{{ Storage::disk('public')->url($post->image_path) }}"
+                    alt="{{ $post->title }}"
+                    class="post-image"
+                >
+            @endif
 
             <h3 class="post-title">
                 <a href="{{ route('posts.show', $post) }}">
