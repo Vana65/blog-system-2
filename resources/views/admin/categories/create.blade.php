@@ -1,0 +1,28 @@
+@extends('layouts.app')
+
+@section('title', 'Create Category - Blog System')
+
+@section('content')
+    <section class="auth-card">
+        <h2 class="page-heading">Create Category</h2>
+
+        <form action="{{ route('admin.categories.store') }}" method="POST" class="auth-form">
+            @csrf
+
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" value="{{ old('name') }}" required maxlength="255">
+            @error('name')
+                <p class="form-error" role="alert">{{ $message }}</p>
+            @enderror
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="5">{{ old('description') }}</textarea>
+            @error('description')
+                <p class="form-error" role="alert">{{ $message }}</p>
+            @enderror
+
+            <button type="submit" class="btn">Create Category</button>
+            <a href="{{ route('admin.categories.index') }}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </section>
+@endsection

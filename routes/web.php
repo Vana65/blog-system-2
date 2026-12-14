@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\CategoryController;
@@ -29,6 +32,26 @@ Route::middleware('auth')->group(function () {
     Route::post('/posts', [PostController::class, 'store'])
         ->name('posts.store');
 });
+
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'admin'])
+    ->group(function () {
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])
+            ->name('dashboard');
+
+        Route::get('/posts', [AdminPostController::class, 'index'])
+            ->name('posts.index');
+        Route::get('/posts/{post}/edit', [AdminPostController::class, 'edit'])
+            ->name('posts.edit');
+        Route::put('/posts/{post}', [AdminPostController::class, 'update'])
+            ->name('posts.update');
+        Route::delete('/posts/{post}', [AdminPostController::class, 'destroy'])
+            ->name('posts.destroy');
+
+        Route::resource('categories', AdminCategoryController::class)
+            ->except(['show']);
+    });
 
 Route::get('/posts/{post}', [PostController::class, 'show'])
     ->name('posts.show');

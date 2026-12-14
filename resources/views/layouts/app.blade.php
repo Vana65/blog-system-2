@@ -30,6 +30,11 @@
                     <a href="{{ route('register') }}" class="nav-link">Register</a>
                 @else
                     <a href="{{ route('posts.create') }}" class="nav-link">Create Post</a>
+                    @can('admin')
+                        <a href="{{ route('admin.dashboard') }}" class="nav-link">Admin Dashboard</a>
+                        <a href="{{ route('admin.posts.index') }}" class="nav-link">Manage Posts</a>
+                        <a href="{{ route('admin.categories.index') }}" class="nav-link">Manage Categories</a>
+                    @endcan
                     <span class="nav-label">{{ Auth::user()->name }}</span>
                     <form action="{{ route('logout') }}" method="POST" class="logout-form">
                         @csrf
@@ -41,6 +46,10 @@
     </header>
 
     <main class="container">
+        @if (session('success'))
+            <p class="success-message" role="status">{{ session('success') }}</p>
+        @endif
+
         @yield('content')
     </main>
 

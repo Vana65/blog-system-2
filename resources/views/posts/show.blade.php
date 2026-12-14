@@ -38,6 +38,15 @@
         </div>
     </article>
 
+    @can('admin')
+        <a href="{{ route('admin.posts.edit', $post) }}" class="btn">Edit Post</a>
+        <form action="{{ route('admin.posts.destroy', $post) }}" method="POST" class="inline-form">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="btn btn-danger">Delete Post</button>
+        </form>
+    @endcan
+
     <a href="{{ route('home') }}" class="btn btn-secondary">
         &larr; Back to Home
     </a>
